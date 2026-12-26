@@ -30,14 +30,13 @@ public class InputClassDataAbstractionCouplingExcludedPackagesDirectPackages {
     public ImmutablePair<String, Integer> aa = new ImmutablePair<>("test", 1);
     public StrTokenizer ab = new StrTokenizer();
 
-    class Inner { // violation 'Class Data Abstraction Coupling is 1 (max allowed is 0)'
+    class Inner { // total: ok
         public MutablePair<String, String> b = new MutablePair<>("key", "value");
         public BasicThreadFactory c = new BasicThreadFactory.Builder().build();
     }
 }
 
-// violation below 'Class Data Abstraction Coupling is 1 (max allowed is 0)'
-class InputClassDataAbstractionCouplingExcludedPackagesDirectPackagesHidden {
+class InputClassDataAbstractionCouplingExcludedPackagesDirectPackagesHidden { // total: ok
     public BasicThreadFactory c = new BasicThreadFactory.Builder().build();
 }
 

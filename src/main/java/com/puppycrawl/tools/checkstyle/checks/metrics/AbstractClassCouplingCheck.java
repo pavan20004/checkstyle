@@ -443,20 +443,35 @@ public abstract class AbstractClassCouplingCheck extends AbstractCheck {
          * @return true if we should not count this class.
          */
         private boolean isFromExcludedPackage(String candidateClassName) {
-            String classNameWithPackage = candidateClassName;
-            if (candidateClassName.indexOf(DOT) == -1) {
-                classNameWithPackage = getClassNameWithPackage(candidateClassName)
-                    .orElse("");
+            final int firstDot = candidateClassName.indexOf(DOT);
+            String firstName = candidateClassName;
+            if (firstDot != -1) {
+                firstName = candidateClassName.substring(0, firstDot);
             }
-            boolean isFromExcludedPackage = false;
-            if (classNameWithPackage.indexOf(DOT) != -1) {
-                final int lastDotIndex = classNameWithPackage.lastIndexOf(DOT);
-                final String candidatePackageName =
-                    classNameWithPackage.substring(0, lastDotIndex);
-                isFromExcludedPackage = candidatePackageName.startsWith("java.lang")
-                    || excludedPackages.contains(candidatePackageName);
+            final String classNameWithPackage = getClassNameWithPackage(firstName).orElse(firstName)
+                + candidateClassName.substring(firstName.length());
+            return classNameWithPackage.startsWith("java.lang.")
+                || excludedPackages.stream().anyMatch(
+                    packageToExclude -> isInPackage(classNameWithPackage, packageToExclude));
+        }
+
+        /**
+         * Checks whether a qualified name belongs to the given package. Nested types
+         * follow the enclosing type name, which conventionally starts with a capital letter.
+         *
+         * @param qualifiedName qualified class name.
+         * @param packageToCheck package name.
+         * @return whether the class belongs to the package.
+         */
+        private boolean isInPackage(String qualifiedName, String packageToCheck) {
+            final String prefix = packageToCheck + DOT;
+            boolean result = false;
+            if (qualifiedName.startsWith(prefix)) {
+                final String typeName = qualifiedName.substring(prefix.length());
+                result = typeName.indexOf(DOT) == -1
+                    || Character.isUpperCase(typeName.charAt(0));
             }
-            return isFromExcludedPackage;
+            return result;
         }
 
         /**

@@ -59,6 +59,13 @@ public class ClassFanOutComplexityCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testExcludedNestedTypes() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithInlineConfigParser(
+            getPath("InputClassFanOutComplexityExcludedNestedTypes.java"), expected);
+    }
+
+    @Test
     public void testExcludedPackagesDirectPackages() throws Exception {
         final String[] expected = {
             "30:1: " + getCheckMessage(MSG_KEY, 2, 0),

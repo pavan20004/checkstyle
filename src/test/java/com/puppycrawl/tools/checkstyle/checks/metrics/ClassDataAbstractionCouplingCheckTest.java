@@ -41,6 +41,13 @@ public class ClassDataAbstractionCouplingCheckTest extends AbstractModuleTestSup
     }
 
     @Test
+    public void testExcludedNestedTypes() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithInlineConfigParser(
+            getPath("InputClassDataAbstractionCouplingExcludedNestedTypes.java"), expected);
+    }
+
+    @Test
     public void testTokens() {
         final ClassDataAbstractionCouplingCheck check = new ClassDataAbstractionCouplingCheck();
         assertWithMessage("Required tokens should not be null")
@@ -74,8 +81,6 @@ public class ClassDataAbstractionCouplingCheckTest extends AbstractModuleTestSup
     public void testExcludedPackageDirectPackages() throws Exception {
         final String[] expected = {
             "29:1: " + getCheckMessage(MSG_KEY, 1, 0, "[StrTokenizer]"),
-            "33:5: " + getCheckMessage(MSG_KEY, 1, 0, "[BasicThreadFactory.Builder]"),
-            "40:1: " + getCheckMessage(MSG_KEY, 1, 0, "[BasicThreadFactory.Builder]"),
         };
 
         verifyWithInlineConfigParser(
